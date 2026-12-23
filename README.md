@@ -34,31 +34,6 @@ Quick is a native Windows x64 executable with no Python dependency. It uses Wind
 | F7 | Start autoclicker |
 | F10 | Stop |
 
-## Studio
-
-The optional Python/Tkinter editor opens, edits and saves the same portable macro format. Studio does not register input hooks or run macros automatically; users manually launch Quick for playback.
-
-The longer-term goal is a visual automation studio with conditional workflows, scheduling, profiles and optional computer vision. Those are roadmap items, not implemented features.
-
-## Architecture
-
-```mermaid
-flowchart LR
-    Q[Quick - C++ / Win32] --> E[Native automation engine]
-    E --> W[Windows input APIs]
-    Q <--> M[Shared automacro file]
-    S[Studio - Python / Tkinter] <--> M
-    E --> T[Cancellable waitable timer]
-```
-
-| Component | Implementation |
-|---|---|
-| GUI | Native Win32 controls and GDI |
-| Recording | Explicit local low-level input hooks |
-| Playback | Native input events, cancellable worker thread |
-| Persistence | Validated macro files, local INI settings |
-| Studio | Python, Tkinter, paginated action editor |
-| Build / tests | MSVC, Windows SDK, GCC, unittest, GitHub Actions |
 
 ## Build from source
 
@@ -69,43 +44,6 @@ build-windows.cmd
 bin\AutomatorQuick.exe
 ```
 
-Close other instances of Automator first to avoid global shortcut conflicts.
-
-For the optional Studio editor, install Python 3 with Tkinter and run:
-
-```cmd
-python studio/main.py
-```
-
-The GitHub Actions workflow runs the portable tests, compiles the Windows executable and uploads a build artifact when successful.
-
-## Test
-
-```sh
-g++ -std=c++17 -Wall -Wextra -Werror tests/test_macro.cpp -o /tmp/test_macro
-/tmp/test_macro
-python -m unittest discover -s tests -p 'test_*.py'
-```
-
-Portable tests cover macro serialization, validation, playback speed scaling, repeat limits and click scheduling. Quick 2.1.1 was compiled and launched on Windows, and the prior 2.0/2.1 builds were smoke-tested. The full regression and timing suite remains a work in progress.
-
-See [TESTING.md](TESTING.md) for the manual checks.
-
-## Repository structure
-
-```text
-native/           C++ Quick, input engine, icon and macro format
-studio/           Python macro editor and shared format
-tests/            Portable C++ and Python tests
-.github/workflows/ CI build and test pipeline
-build-windows.cmd Windows build script
-```
-
-## Privacy and safe use
-
-Macros and settings are stored locally. Recording requires confirmation; the app does not automatically transmit data or play opened files. Recorded keyboard actions can contain sensitive information: avoid entering passwords during recording, inspect macros before execution, and don't publish personal recordings. Use the application only for authorized automation, and test unfamiliar sequences in a disposable local window. Stop and held-input cleanup are best-effort; do not rely on automation in high-stakes applications.
-
-The preview executable is not code-signed. The source and manual test plan are provided for inspection.
 
 ## Roadmap
 
@@ -121,4 +59,4 @@ The preview executable is not code-signed. The source and manual test plan are p
 
 ## Author
 
-Yusuf Hasan — Computer Engineering student, University of Birmingham. This project was developed with AI-assisted coding and iterative Windows testing. The original Python implementation is retained in repository history. See the repository's existing MIT license.
+Yusuf Hasan — Computer Engineering student, University of Birmingham.  The original Python implementation is retained in repository history. See the repository's existing MIT license.
