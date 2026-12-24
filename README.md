@@ -14,7 +14,7 @@ Current preview: **v2.1.1**. [Releases](https://github.com/ThatsYusuf/Automator/
 | 2.1 | 380 KiB (389,632 bytes) | 1.7 MB | 0% |
 | **2.1.1** | **398 KiB (407,552 bytes)** | **1.7 MB** | **0%** |
 
-These are initial observations on the author's Windows 11 MSI laptop (Intel Core Ultra 5 135H, 16 GB RAM), using Task Manager and Explorer file properties on 23 December 2026. They are not a controlled benchmark, and displayed 0% does not mean literally zero CPU consumption. No competitor performance claims are made. See [testing and benchmark plan](TESTING.md).
+These are initial observations on the author's Windows 11 MSI laptop (Intel Core Ultra 5 135H, 16 GB RAM), using Task Manager and Explorer file properties on 23 December 2026. They are not a controlled benchmark, and displayed 0% does not mean literally zero CPU consumption. No competitor performance claims are made. See [testing and benchmark plan](docs/TESTING.md).
 
 ## Quick
 
